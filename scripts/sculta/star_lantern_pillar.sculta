@@ -1,0 +1,34 @@
+# Starlit Lantern Brazier Pillar — Starlit Ruins cutaway stone lantern (Z-up, unit meters)
+
+_stone = (0.18, 0.23, 0.40)
+_flame = (0.42, 0.92, 1.00)
+_trim = (0.88, 0.78, 0.50)
+
+# 1. Stepped octagonal base
+_b1 = box(0.42, 0.42, 0.075, z0=0.0) | bevel("top_rim", 0.014, segs=1)
+_b2 = cyl(0.165, 0.065, segs=8, z0=0.07) | bevel("top_rim", 0.01, segs=1)
+base = _b1 | add(_b2) | mat("LanternStone", color=_stone, metallic=0.12, roughness=0.78)
+
+# 2. Fluted octagonal column shaft + neck collar
+_col = cyl(0.11, 0.47, segs=8, z0=0.13)
+_neck = cyl(0.145, 0.045, segs=8, z0=0.56) | bevel("outer_rim", 0.008, segs=1)
+shaft = _col | add(_neck) | mat("LanternStone", color=_stone, metallic=0.12, roughness=0.76)
+
+# 3. Overhanging gallery cornice
+cornice = box(0.32, 0.32, 0.052, z0=0.60) | bevel("all", 0.01, segs=1) | mat("LanternStone", color=_stone, metallic=0.14, roughness=0.75)
+
+# 4. Hollow cutaway 4-window stone lantern chamber (true boolean CSG cutout)
+_win_x = box(0.15, 0.32, 0.16, at=(0, 0, 0.76))
+_win_y = box(0.32, 0.15, 0.16, at=(0, 0, 0.76))
+cage = box(0.24, 0.24, 0.22, z0=0.648) | cut(_win_x) | cut(_win_y) | bevel("vertical", 0.01, segs=1) | mat("LanternStone", color=_stone, metallic=0.14, roughness=0.74)
+
+# 5. Faceted glowing starlight crystal core suspended inside the open chamber
+_top_pyr = cone(0.056, 0.0, 0.082, segs=6, z0=0.755)
+_bot_pyr = cone(0.0, 0.056, 0.082, segs=6, z0=0.675)
+star_core = _top_pyr | add(_bot_pyr) | mat("LanternFlame", color=_flame, metallic=0.15, roughness=0.14, emissive=(0.35, 0.90, 1.0))
+
+# 6. Stepped pagoda roof & golden finial spire
+_roof_base = box(0.34, 0.34, 0.045, z0=0.865) | bevel("all", 0.009, segs=1)
+_roof_cap = cone(0.19, 0.038, 0.115, segs=8, z0=0.905)
+roof = _roof_base | add(_roof_cap) | mat("LanternStone", color=_stone, metallic=0.14, roughness=0.75)
+finial = cone(0.036, 0.0, 0.08, segs=6, z0=1.018) | mat("LanternTrim", color=_trim, metallic=0.65, roughness=0.25, emissive=(0.40, 0.32, 0.14))

@@ -1,0 +1,33 @@
+# Starlit Rune Obelisk — Starlit Ruins architectural prop (Z-up, unit meters)
+
+_stone = (0.17, 0.22, 0.38)
+_accent = (0.28, 0.85, 1.00)
+_gold = (0.94, 0.80, 0.46)
+
+# 1. Stepped beveled basalt pedestal
+_p1 = box(0.46, 0.46, 0.08, z0=0.0) | bevel("top_rim", 0.015, segs=1)
+_p2 = box(0.35, 0.35, 0.07, z0=0.075) | bevel("top_rim", 0.012, segs=1)
+plinth = _p1 | add(_p2) | mat("ObeliskStone", color=_stone, metallic=0.14, roughness=0.78)
+
+# 2. Tapered fluted monolith shaft (lofted square cross-sections with recessed vertical channels)
+_shaft_raw = loft([
+  (0.14, [(-0.13, -0.13), (0.13, -0.13), (0.13, 0.13), (-0.13, 0.13)]),
+  (0.84, [(-0.075, -0.075), (0.075, -0.075), (0.075, 0.075), (-0.075, 0.075)])
+])
+_groove_x = box(0.32, 0.036, 0.56, at=(0.0, 0.0, 0.49))
+_groove_y = box(0.036, 0.32, 0.56, at=(0.0, 0.0, 0.49))
+monolith = _shaft_raw | cut(_groove_x) | cut(_groove_y) | bevel("vertical", 0.008, segs=1) | mat("ObeliskStone", color=_stone, metallic=0.14, roughness=0.76)
+
+# 3. Luminous rune collar bands along the shaft
+_collar1 = pipe(0.138, 0.082, 0.032, segs=8, z0=0.34) | bevel("outer_rim", 0.005, segs=1)
+_collar2 = pipe(0.118, 0.068, 0.028, segs=8, z0=0.62) | bevel("outer_rim", 0.005, segs=1)
+rune_collars = _collar1 | add(_collar2) | mat("ObeliskRune", color=_accent, metallic=0.35, roughness=0.22, emissive=(0.24, 0.84, 1.0))
+
+# 4. Pyramidion gilded capstone
+pyramidion = loft([
+  (0.84, [(-0.078, -0.078), (0.078, -0.078), (0.078, 0.078), (-0.078, 0.078)]),
+  (0.98, [(-0.012, -0.012), (0.012, -0.012), (0.012, 0.012), (-0.012, 0.012)])
+]) | bevel("vertical", 0.004, segs=1) | mat("ObeliskGold", color=_gold, metallic=0.68, roughness=0.26, emissive=(0.45, 0.36, 0.16))
+
+# 5. Tilted celestial halo ring framing the apex
+halo_ring = torus(0.155, 0.014, segs=24) | rot(24, 0, 18) | move(0, 0, 0.90) | mat("ObeliskRune", color=_accent, metallic=0.45, roughness=0.18, emissive=(0.28, 0.88, 1.0))

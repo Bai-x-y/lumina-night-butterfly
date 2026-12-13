@@ -1,0 +1,36 @@
+# Starlit Ruin Colonnade — Weathered mid-ground temple colonnade (Z-up, unit meters)
+
+_stone = (0.16, 0.21, 0.37)
+_trim = (0.24, 0.29, 0.46)
+_rune = (0.34, 0.84, 1.00)
+
+# 1. Two-tier stepped stylobate base grounded at z = 0
+_s1 = box(1.18, 0.38, 0.08, at=(0.0, 0.0, 0.04)) | bevel("top_rim", 0.012, segs=1)
+_s2 = box(1.06, 0.28, 0.07, at=(0.0, 0.0, 0.11)) | bevel("top_rim", 0.010, segs=1)
+stylobate = _s1 | add(_s2) | mat("RuinStone", color=_stone, metallic=0.12, roughness=0.82)
+
+# 2. Three octagonal columns (two intact supporting architrave, one fractured lower)
+_col1_base = cyl(0.105, 0.05, segs=8, z0=0.14) | move(-0.36, 0.0, 0.0)
+_col1_shaft = cyl(0.072, 0.68, segs=10, z0=0.18) | move(-0.36, 0.0, 0.0)
+_col1_cap = box(0.19, 0.19, 0.055, at=(-0.36, 0.0, 0.86)) | bevel("all", 0.008, segs=1)
+
+_col2_base = cyl(0.105, 0.05, segs=8, z0=0.14)
+_col2_shaft = cyl(0.072, 0.68, segs=10, z0=0.18)
+_col2_cap = box(0.19, 0.19, 0.055, at=(0.0, 0.0, 0.86)) | bevel("all", 0.008, segs=1)
+
+_col3_base = cyl(0.105, 0.05, segs=8, z0=0.14) | move(0.36, 0.0, 0.0)
+_col3_shaft = cyl(0.072, 0.38, segs=10, z0=0.18) | move(0.36, 0.0, 0.0)
+_col3_top = box(0.13, 0.13, 0.06, at=(0.36, 0.0, 0.56)) | rot(14, -18, 12)
+
+columns = _col1_base | add(_col1_shaft) | add(_col1_cap) | add(_col2_base) | add(_col2_shaft) | add(_col2_cap) | add(_col3_base) | add(_col3_shaft) | add(_col3_top) | mat("RuinStone", color=_stone, metallic=0.12, roughness=0.79)
+
+# 3. Overhanging weathered architrave lintel + cornice spanning columns 1 & 2
+_lintel = box(0.66, 0.21, 0.10, at=(-0.15, 0.0, 0.935)) | bevel("all", 0.010, segs=1)
+_cornice = box(0.58, 0.25, 0.05, at=(-0.18, 0.0, 1.00)) | bevel("all", 0.009, segs=1)
+entablature = _lintel | add(_cornice) | mat("RuinTrim", color=_trim, metallic=0.15, roughness=0.76)
+
+# 4. Subtle inlaid rune bands on columns
+_r1 = pipe(0.080, 0.064, 0.024, segs=10, z0=0.50) | move(-0.36, 0.0, 0.0)
+_r2 = pipe(0.080, 0.064, 0.024, segs=10, z0=0.50)
+_r3 = box(0.50, 0.225, 0.020, at=(-0.17, 0.0, 0.935))
+runes = _r1 | add(_r2) | add(_r3) | mat("RuinRune", color=_rune, metallic=0.30, roughness=0.22, emissive=(0.22, 0.78, 1.0))

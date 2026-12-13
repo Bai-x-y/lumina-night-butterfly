@@ -1,0 +1,13 @@
+node_modules/
+release/
+dist/bridge.cjs
+assets/models/blend/
+assets/raw/
+music/*
+!music/*.txt
+*.blend1
+*.log
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db

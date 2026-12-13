@@ -1,0 +1,77 @@
+{
+  "name": "lumina-night-butterfly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LUMINA - immersive first-person macro night forest butterfly game",
+  "author": "LUMINA",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --define:import.meta.url=globalThis.__LUMINA_BASE_URL__ --banner:js=\"globalThis.__LUMINA_BASE_URL__=typeof location==='object'?(location.href.includes('://')?location.href:'http://localhost/'):'http://localhost/';\" --loader:.jpg=dataurl --loader:.png=dataurl --outfile=dist/game.js",
+    "build:bridge": "esbuild scripts/lx_bridge.mjs --bundle --platform=node --format=cjs --target=node20 --outfile=dist/bridge.cjs",
+    "sculta:build": "node scripts/build_sculta_assets.mjs",
+    "electron:dev": "npm run build && npm run build:bridge && electron .",
+    "pack:win:dir": "npm run build && npm run build:bridge && electron-builder --win dir",
+    "pack:win": "npm run build && npm run build:bridge && electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "sculta-3d": "^0.4.6",
+    "three": "^0.187.0"
+  },
+  "build": {
+    "appId": "com.lumina.nightbutterfly",
+    "productName": "LUMINA",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "asar": true,
+    "files": [
+      "electron/main.cjs",
+      "index.html",
+      "dist/game.js",
+      "dist/bridge.cjs",
+      "assets/models/*.glb",
+      "assets/draco/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "!**/node_modules/**/*"
+    ],
+    "extraFiles": [
+      {
+        "from": "music",
+        "to": "music",
+        "filter": [
+          "*.txt"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LUMINA 暗夜蝶灵"
+    }
+  }
+}
