@@ -63,8 +63,3 @@ npm run pack:win
 > **提示**：由于仓库内已包含构建好的 `index.html`、`dist/game.js` 与 `assets/`，也可直接在浏览器中打开（或开启 **GitHub Pages** 部署仓库根目录 `main` 分支）免安装在线试玩。
 
 ---
-
-## 发布到 GitHub Pages & Releases
-
-1. **在线试玩（GitHub Pages）**：在仓库 `Settings → Pages` 中选择分支 `main`、目录 `/ (root)` 保存即可生成公开试玩链接（HTTP/HTTPS 环境下自动加载全部 `.glb` 3D 高精模型）。
-2. **桌面客户端（GitHub Releases）**：在本地运行 `npm run pack:win` 后，可将 `release/` 中生成的纯净安装包 `LUMINA Setup 1.0.0.exe` 或 `LUMINA-1.0.0-win.zip` 上传至 GitHub Releases 分发。
